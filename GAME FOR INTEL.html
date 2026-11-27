@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SILICON MATRIX // Intel® AI PC Retail Kiosk</title>
+  <!-- Tailwind CSS via CDN for zero-build standalone execution -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            intel: {
+              cyan: '#00C7FD',
+              deep: '#0068B5',
+              electric: '#38BDF8',
+              void: '#03060C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ========================================================================
+       FLAGSHIP INTEL® SILICON MATRIX KIOSK STYLES & KINETIC KEYFRAMES
+       ======================================================================== */
+    :root {
+      --intel-cyan: #00C7FD;
+      --intel-deep: #0068B5;
+      --intel-glow: rgba(0, 199, 253, 0.5);
+      --bg-void: #03060C;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #f8fafc;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    /* Glassmorphic Kiosk Panels with Subtle Shimmer */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(10, 18, 32, 0.78) 0%, rgba(5, 10, 20, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 199, 253, 0.32);
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(0, 199, 253, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-panel-hero {
+      background: linear-gradient(160deg, rgba(12, 22, 40, 0.86) 0%, rgba(5, 9, 18, 0.94) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(0, 199, 253, 0.55);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        0 0 48px rgba(0, 199, 253, 0.22),
+        inset 0 1px 0 rgba(0, 199, 253, 0.35);
+    }
+
+    /* Cyberpunk HUD Corner Reticles */
+    .hud-brackets {
+      position: relative;
+    }
+    .hud-brackets::before,
+    .hud-brackets::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #00C7FD;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .hud-brackets::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2.5px solid #00C7FD;
+      border-left: 2.5px solid #00C7FD;
+      border-top-left-radius: 12px;
+    }
+    .hud-brackets::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2.5px solid #00C7FD;
+      border-right: 2.5px solid #00C7FD;
+      border-bottom-right-radius: 12px;
+    }
+
+    /* Animated Holographic Foil Sheen for VIP Pass & Silicon Wafer */
+    @keyframes holoSweep {
+      0% { transform: translateX(-140%) rotate(22deg); }
+      55%, 100% { transform: translateX(220%) rotate(22deg); }
+    }
+    .holo-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .holo-sheen::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 0;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 199, 253, 0.14) 45%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(56, 189, 248, 0.14) 55%,
+        transparent 100%
+      );
+      animation: holoSweep 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    /* Spring Entrance Animation */
+    @keyframes springSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.008);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-spring-in {
+      animation: springSlideUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .stagger-1 { animation-delay: 0.04s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.09s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.14s; opacity: 0; }
+    .stagger-4 { animation-delay: 0.19s; opacity: 0; }
+
+    /* Pulsing Intel Cyan CTA */
+    @keyframes intelPulse {
+      0%, 100% {
+        box-shadow: 0 0 24px rgba(0, 199, 253, 0.5), 0 0 54px rgba(0, 199, 253, 0.22);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(0, 199, 253, 0.85), 0 0 80px rgba(0, 199, 253, 0.4);
+        transform: scale(1.016);
+      }
+    }
+    .animate-intel-pulse {
+      animation: intelPulse 2.1s ease-in-out infinite;
+    }
+
+    /* Orbiting Silicon Wafer Rings */
+    @keyframes orbitSpinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .spin-cw-slow {
+      animation: orbitSpinCW 18s linear infinite;
+      transform-origin: center;
+    }
+    .spin-ccw-med {
+      animation: orbitSpinCCW 12s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Thermal Throttle Screen Shake + Chromatic Glitch Flash */
+    @keyframes throttleShake {
+      0%, 100% { transform: translate(0, 0); }
+      18% { transform: translate(-11px, 2px) rotate(-0.9deg); }
+      36% { transform: translate(11px, -2px) rotate(0.9deg); }
+      54% { transform: translate(-8px, -1px); }
+      72% { transform: translate(8px, 1px); }
+    }
+    .animate-shake {
+      animation: throttleShake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes chromaticFlash {
+      0% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+    .animate-glitch-flash {
+      animation: chromaticFlash 0.38s ease-out forwards;
+    }
+
+    /* Floating Score Callout */
+    @keyframes floatScore {
+      0% {
+        opacity: 1;
+        transform: translateY(4px) scale(0.82);
+      }
+      28% {
+        opacity: 1;
+        transform: translateY(-16px) scale(1.18);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-54px) scale(1.04);
+      }
+    }
+    .animate-float-score {
+      animation: floatScore 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Node Pop-In Physics */
+    @keyframes nodePop {
+      0% { transform: scale(0.55); opacity: 0.25; }
+      72% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-node-pop {
+      animation: nodePop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Tactile Tap Ripple Ring inside Wafer Cell */
+    @keyframes cellRipple {
+      0% { transform: scale(0.4); opacity: 0.9; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .animate-cell-ripple {
+      animation: cellRipple 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle Scanline Texture */
+    .cyber-scanlines {
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0) 50%,
+        rgba(0, 199, 253, 0.022) 50%,
+        rgba(0, 199, 253, 0.022)
+      );
+      background-size: 100% 4px;
+    }
+
+    /* Interactive 3D Tilt Wrapper */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-[#00C7FD] selection:text-slate-950">
+
+  <!-- Full-Viewport 3D Perspective Circuit, Data Packet & Tap Particle Canvas -->
+  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Radial Ambient Glow & Fine Scanlines -->
+  <div class="fixed inset-0 pointer-events-none z-0 cyber-scanlines"
+       style="background-image: radial-gradient(circle at 50% 15%, rgba(0, 199, 253, 0.17), transparent 64%);">
+  </div>
+
+  <!-- Chromatic Glitch Flash Overlay for Thermal Throttle Impact -->
+  <div id="glitch-overlay"
+       class="fixed inset-0 pointer-events-none z-40 opacity-0 bg-gradient-to-tr from-amber-500/25 via-rose-500/20 to-transparent mix-blend-screen">
+  </div>
+
+  <!-- ========================================================================
+       TOP RETAIL KIOSK TELEMETRY HEADER
+       ======================================================================== -->
+  <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-3.5 pb-2 flex items-center justify-between gap-3">
+    <!-- Left Store & Live NPU Status Pill -->
+    <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-full glass-panel">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00C7FD] opacity-85"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#00C7FD]"></span>
+      </span>
+      <span class="text-[11px] sm:text-xs font-mono font-extrabold tracking-wider uppercase text-white">
+        CROMA // RELIANCE DIGITAL
+      </span>
+      <span id="header-telemetry" class="hidden md:inline-block text-[11px] font-mono text-[#00C7FD] border-l border-[#00C7FD]/30 pl-2.5">
+        NPU ONLINE • AI PC READY
+      </span>
+    </div>
+
+    <!-- Right Staff Controls: Reset & Synthesized Audio Toggle -->
+    <div class="flex items-center gap-2">
+      <button id="btn-header-reset" onclick="resetKiosk()"
+        class="hidden items-center gap-1.5 px-3.5 py-2.5 rounded-xl glass-panel hover:bg-[#00C7FD]/15 active:scale-95 text-xs font-mono font-bold uppercase tracking-wider text-slate-200 transition cursor-pointer min-h-[44px]">
+        <svg class="w-4 h-4 text-[#00C7FD]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5" />
+        </svg>
+        <span class="hidden sm:inline">RESET KIOSK</span>
+      </button>
+
+      <button id="btn-audio-toggle" onclick="toggleAudio()" aria-label="Toggle Sound"
+        class="p-2.5 rounded-xl glass-panel hover:bg-[#00C7FD]/15 active:scale-95 text-[#00C7FD] transition cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center">
+        <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg id="icon-sound-off" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" />
+          <line x1="17" y1="9" x2="23" y2="15" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN INTERACTIVE KIOSK STAGE
+       ======================================================================== -->
+  <main id="app-stage" class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col justify-center">
+    <!-- Dynamic Screen Content Injected Here -->
+  </main>
+
+  <!-- ========================================================================
+       KIOSK FOOTER TELEMETRY BAR
+       ======================================================================== -->
+  <footer class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+    <span class="flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[#00C7FD] shadow-[0_0_8px_#00C7FD]"></span>
+      SILICON MATRIX // INTEL® EDITION
+    </span>
+    <span id="footer-status" class="text-[#00C7FD]/85">INTEL® CORE™ ULTRA • AI PC EXPERIENCE</span>
+  </footer>
+
+  <!-- ========================================================================
+       APPLICATION ENGINE: 3D PERSPECTIVE CANVAS, SYNTH AUDIO & INTEL MATCHER
+       ======================================================================== -->
+  <script>
+    // ========================================================================
+    // 1. CYBERPUNK WEB AUDIO SYNTHESIZER (Zero External Assets)
+    // ========================================================================
+    class IntelCyberAudio {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      tone(freq, type = 'sine', duration = 0.12, gainVal = 0.14, endFreq = null) {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          if (endFreq) {
+            osc.frequency.exponentialRampToValueAtTime(endFreq, this.ctx.currentTime + duration);
+          }
+          gain.gain.setValueAtTime(gainVal, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      tap() {
+        this.tone(640, 'triangle', 0.08, 0.14, 960);
+      }
+
+      coreHit(combo) {
+        const pitch = Math.min(480 + combo * 52, 1440);
+        this.tone(pitch, 'sine', 0.14, 0.18, pitch * 1.28);
+      }
+
+      turboHit() {
+        this.tone(587.33, 'triangle', 0.09, 0.19);
+        setTimeout(() => this.tone(880, 'sine', 0.18, 0.23, 1318.5), 55);
+      }
+
+      throttleHit() {
+        this.tone(155, 'sawtooth', 0.28, 0.22, 62);
+      }
+
+      tick(urgent = false) {
+        this.tone(urgent ? 960 : 620, 'sine', 0.045, urgent ? 0.12 : 0.04);
+      }
+
+      victory() {
+        const chord = [523.25, 659.25, 783.99, 1046.5];
+        chord.forEach((f, i) => {
+          setTimeout(() => this.tone(f, 'triangle', 0.26, 0.17), i * 85);
+        });
+      }
+    }
+
+    const sfx = new IntelCyberAudio();
+
+    function toggleAudio() {
+      sfx.muted = !sfx.muted;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', sfx.muted);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', !sfx.muted);
+      if (!sfx.muted) sfx.tap();
+    }
+
+    // ========================================================================
+    // 2. 3D PERSPECTIVE SILICON CIRCUIT, DATA PACKET & TAP PARTICLE ENGINE
+    // ========================================================================
+    const fxEngine = (() => {
+      const canvas = document.getElementById('fx-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let gridOffset = 0;
+
+      // Drifting data packets & circuit pulses
+      const packets = [];
+      const particles = [];
+      const shockwaves = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Initialize ambient silicon data nodes
+      for (let i = 0; i < 42; i++) {
+        packets.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: -0.35 - Math.random() * 0.75,
+          size: 1.5 + Math.random() * 2.2,
+          alpha: 0.25 + Math.random() * 0.55,
+          char: Math.random() > 0.65 ? (Math.random() > 0.5 ? '1' : '0') : null
+        });
+      }
+
+      function spawnBurst(x, y, color = '#00C7FD', count = 20) {
+        shockwaves.push({
+          x,
+          y,
+          radius: 10,
+          maxRadius: 120,
+          alpha: 0.85,
+          color
+        });
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = 2.4 + Math.random() * 5.8;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 2 + Math.random() * 3.2,
+            alpha: 1,
+            decay: 0.024 + Math.random() * 0.02,
+            color
+          });
+        }
+      }
+
+      // Global subtle pointer tap shockwave
+      window.addEventListener('pointerdown', (e) => {
+        spawnBurst(e.clientX, e.clientY, '#00C7FD', 10);
+      });
+
+      function render(now) {
+        requestAnimationFrame(render);
+
+        // Speed scales dynamically with current game combo
+        const activeCombo = window.state ? window.state.combo : 1;
+        const speedMult = 1 + (activeCombo - 1) * 0.22;
+
+        ctx.fillStyle = 'rgba(3, 6, 12, 0.32)';
+        ctx.fillRect(0, 0, width, height);
+
+        // 1. 3D Perspective Cyber-Grid Floor (Bottom 42% of viewport)
+        const horizonY = height * 0.58;
+        const floorHeight = height - horizonY;
+        const vanishX = width * 0.5;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, horizonY, width, floorHeight);
+        ctx.clip();
+
+        // Horizon glow line
+        const grad = ctx.createLinearGradient(0, horizonY, 0, height);
+        grad.addColorStop(0, 'rgba(0, 199, 253, 0.22)');
+        grad.addColorStop(1, 'rgba(0, 104, 181, 0.03)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, horizonY, width, floorHeight);
+
+        // Perspective vertical rays
+        ctx.strokeStyle = 'rgba(0, 199, 253, 0.14)';
+        ctx.lineWidth = 1;
+        const numRays = 18;
+        for (let i = -numRays; i <= numRays; i++) {
+          const spread = i * (width / 11);
+          ctx.beginPath();
+          ctx.moveTo(vanishX + spread * 0.12, horizonY);
+          ctx.lineTo(vanishX + spread * 1.9, height);
+          ctx.stroke();
+        }
+
+        // Moving horizontal perspective scan-bars
+        gridOffset = (gridOffset + 0.65 * speedMult) % 40;
+        for (let z = 0; z < 14; z++) {
+          const progress = ((z * 40 + gridOffset) / (14 * 40));
+          const eased = Math.pow(progress, 2.1);
+          const y = horizonY + eased * floorHeight;
+          ctx.strokeStyle = `rgba(0, 199, 253, ${0.04 + eased * 0.24})`;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 2. Ambient Floating Silicon Data Packets
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        for (let p of packets) {
+          p.x += p.vx * speedMult;
+          p.y += p.vy * speedMult;
+
+          if (p.y < -20) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -20) p.x = width + 10;
+          if (p.x > width + 20) p.x = -10;
+
+          ctx.fillStyle = `rgba(0, 199, 253, ${p.alpha})`;
+          if (p.char) {
+            ctx.fillText(p.char, p.x, p.y);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 3. Expanding Radial Shockwaves
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.radius += 5.5;
+          sw.alpha -= 0.032;
+          if (sw.alpha <= 0) {
+            shockwaves.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = Math.max(0, sw.alpha);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 4. High-Velocity Tap Spark Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.vx *= 0.94;
+          pt.vy *= 0.94;
+          pt.alpha -= pt.decay;
+          if (pt.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.fillStyle = pt.color;
+          ctx.globalAlpha = Math.max(0, pt.alpha);
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = pt.color;
+          ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(render);
+
+      return { spawnBurst };
+    })();
+
+    // ========================================================================
+    // 3. PHASE 1 VIBE CHECK QUESTIONS & APPLICATION STATE
+    // ========================================================================
+    const QUESTIONS = [
+      {
+        id: 'quest',
+        step: 'PHASE 01 // LOADOUT 01 OF 03',
+        title: "What's your daily main quest?",
+        subtitle: 'Select your primary workload—zero cap.',
+        options: [
+          {
+            value: 'gaming',
+            label: 'Gaming & High-FPS Grinding',
+            badge: '240Hz+ SWEAT',
+            desc: 'Valorant, CS2, Cyberpunk & ranked lobbies with zero frame drops.'
+          },
+          {
+            value: 'creator',
+            label: 'Editing, 3D & Content Creation',
+            badge: 'CREATOR STUDIO',
+            desc: '4K Premiere timelines, Blender renders & AI color grading.'
+          },
+          {
+            value: 'campus',
+            label: 'Coding, Multitasking & Campus Hustle',
+            badge: 'DEV + STUDY',
+            desc: 'Docker containers, 40 browser tabs, lectures & late-night builds.'
+          },
+          {
+            value: 'portable',
+            label: 'All-Day Portability & Bingeing',
+            badge: 'ULTRA-SLIM',
+            desc: 'Featherweight OLED flex for cafes, flights & 4K HDR streaming.'
+          }
+        ]
+      },
+      {
+        id: 'ick',
+        step: 'PHASE 01 // LOADOUT 02 OF 03',
+        title: 'Biggest laptop ick right now?',
+        subtitle: 'Tell us what your current setup is failing at.',
+        options: [
+          {
+            value: 'lag',
+            label: 'Lagging when 30 tabs are open',
+            badge: 'THREAD BOTTLENECK',
+            desc: 'Apps freezing mid-workflow when switching between screens.'
+          },
+          {
+            value: 'fan',
+            label: 'Fan sounding like a jet engine',
+            badge: 'THERMAL NOISE',
+            desc: 'Overheating keyboards and loud acoustics in quiet rooms.'
+          },
+          {
+            value: 'battery',
+            label: 'Battery dying before lunch',
+            badge: 'CHARGER ANXIETY',
+            desc: 'Hunting for wall sockets every two hours on campus.'
+          },
+          {
+            value: 'brick',
+            label: 'Heavy brick in my backpack',
+            badge: 'BULKY CHASSIS',
+            desc: 'Carrying a 2.5kg laptop plus a massive power adapter.'
+          }
+        ]
+      },
+      {
+        id: 'superpower',
+        step: 'PHASE 01 // LOADOUT 03 OF 03',
+        title: 'Pick your AI PC superpower:',
+        subtitle: 'Unlock dedicated Intel® AI Boost NPU acceleration.',
+        options: [
+          {
+            value: 'copilot',
+            label: 'Local AI Generation & Copilot+',
+            badge: '47 NPU TOPS',
+            desc: 'Run local LLMs, image gen & AI summaries offline at warp speed.'
+          },
+          {
+            value: 'xess',
+            label: 'Frame-Gen & Ultra Graphics',
+            badge: 'INTEL® XeSS AI',
+            desc: 'AI-upscaled high frame rates with hardware ray tracing.'
+          },
+          {
+            value: 'evo_battery',
+            label: 'Instant Wake & 18-Hr Battery',
+            badge: 'INTEL® EVO™',
+            desc: 'Opens in under 1 second and lasts all day unplugged.'
+          },
+          {
+            value: 'studio',
+            label: 'Studio Effects & Noise Removal',
+            badge: 'NPU OFFLOAD',
+            desc: 'Crystal-clear AI mic isolation & eye-contact framing on calls.'
+          }
+        ]
+      }
+    ];
+
+    const SLANG_CALLOUTS = ['SHEESH!', 'CRACKED!', 'NO CAP!', 'W BOOST!', 'GODLIKE!', 'LOCKED IN!', 'CLEAN!'];
+
+    window.state = {
+      screen: 'attract', // 'attract' | 'quiz' | 'arcade' | 'result'
+      qIndex: 0,
+      answers: {
+        quest: 'gaming',
+        ick: 'lag',
+        superpower: 'copilot'
+      },
+      duration: 20,
+      timeLeft: 20,
+      score: 0,
+      combo: 1,
+      maxCombo: 1,
+      grid: Array(9).fill(null),
+      timerInterval: null,
+      spawnInterval: null,
+      nodeVisualRAF: null,
+      passClaimed: false,
+      idleSecondsLeft: 60,
+      idleInterval: null
+    };
+
+    const stage = document.getElementById('app-stage');
+    const headerResetBtn = document.getElementById('btn-header-reset');
+
+    // Interactive 3D Pointer Tilt Helper
+    function attachTiltEffect(selector) {
+      document.querySelectorAll(selector).forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) translateY(-2px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0)';
+        });
+      });
+    }
+
+    // ========================================================================
+    // 4. KIOSK 60-SECOND INACTIVITY AUTO-RESET
+    // ========================================================================
+    function clearAllTimers() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      if (state.spawnInterval) clearInterval(state.spawnInterval);
+      if (state.idleInterval) clearInterval(state.idleInterval);
+      if (state.nodeVisualRAF) cancelAnimationFrame(state.nodeVisualRAF);
+      state.timerInterval = null;
+      state.spawnInterval = null;
+      state.idleInterval = null;
+      state.nodeVisualRAF = null;
+    }
+
+    function startIdleCountdown() {
+      if (state.idleInterval) clearInterval(state.idleInterval);
+      state.idleSecondsLeft = 60;
+      updateIdleBadge();
+
+      state.idleInterval = setInterval(() => {
+        state.idleSecondsLeft -= 1;
+        updateIdleBadge();
+        if (state.idleSecondsLeft <= 0) {
+          resetKiosk(true);
+        }
+      }, 1000);
+    }
+
+    function bumpActivity() {
+      if (state.screen === 'quiz' || state.screen === 'result') {
+        state.idleSecondsLeft = 60;
+        updateIdleBadge();
+      }
+    }
+
+    function updateIdleBadge() {
+      const el = document.getElementById('idle-timer-label');
+      if (el) {
+        el.textContent = `AUTO-RESET IN ${state.idleSecondsLeft}S`;
+      }
+    }
+
+    document.addEventListener('pointerdown', bumpActivity);
+
+    function resetKiosk(silent = false) {
+      if (!silent) sfx.tap();
+      clearAllTimers();
+      state.screen = 'attract';
+      state.qIndex = 0;
+      state.answers = { quest: 'gaming', ick: 'lag', superpower: 'copilot' };
+      state.timeLeft = state.duration;
+      state.score = 0;
+      state.combo = 1;
+      state.maxCombo = 1;
+      state.grid = Array(9).fill(null);
+      state.passClaimed = false;
+      headerResetBtn.classList.add('hidden');
+      headerResetBtn.classList.remove('flex');
+      render();
+    }
+
+    // ========================================================================
+    // 5. SCREEN 1: ATTRACT & ENTRY SCREEN WITH HOLOGRAPHIC 3D SILICON WAFER
+    // ========================================================================
+    function renderAttract() {
+      headerResetBtn.classList.add('hidden');
+      headerResetBtn.classList.remove('flex');
+
+      stage.innerHTML = `
+        <section class="flex flex-col items-center text-center space-y-5 sm:space-y-6 my-auto animate-spring-in">
+          <!-- Holographic 3D-Tilting Intel Core Ultra Silicon Wafer Emblem -->
+          <div class="tilt-card relative w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center">
+            <!-- Ambient Radial Backglow -->
+            <div class="absolute inset-2 rounded-full bg-[#00C7FD]/25 blur-2xl animate-pulse"></div>
+
+            <!-- Custom Multi-Ring SVG Silicon Die -->
+            <svg class="w-full h-full drop-shadow-[0_0_24px_rgba(0,199,253,0.65)]" viewBox="0 0 200 200" fill="none">
+              <!-- Outer Dashed Telemetry Ring -->
+              <g class="spin-cw-slow">
+                <circle cx="100" cy="100" r="90" stroke="#00C7FD" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="10 6 2 6" />
+                <circle cx="100" cy="10" r="3.5" fill="#00C7FD" />
+                <circle cx="190" cy="100" r="3.5" fill="#38BDF8" />
+                <circle cx="100" cy="190" r="3.5" fill="#00C7FD" />
+                <circle cx="10" cy="100" r="3.5" fill="#38BDF8" />
+              </g>
+
+              <!-- Counter-Rotating Arc Ring -->
+              <g class="spin-ccw-med">
+                <circle cx="100" cy="100" r="74" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="42 24" />
+              </g>
+
+              <!-- Silicon Substrate Square -->
+              <rect x="48" y="48" width="104" height="104" rx="18" fill="#060D1A" stroke="#00C7FD" stroke-width="2.2" />
+
+              <!-- Gold/Cyan Micro-Pins Around Processor Die -->
+              <g stroke="#00C7FD" stroke-width="2" stroke-linecap="round">
+                <line x1="68" y1="38" x2="68" y2="48" /><line x1="84" y1="38" x2="84" y2="48" />
+                <line x1="100" y1="38" x2="100" y2="48" /><line x1="116" y1="38" x2="116" y2="48" />
+                <line x1="132" y1="38" x2="132" y2="48" />
+
+                <line x1="68" y1="152" x2="68" y2="162" /><line x1="84" y1="152" x2="84" y2="162" />
+                <line x1="100" y1="152" x2="100" y2="162" /><line x1="116" y1="152" x2="116" y2="162" />
+                <line x1="132" y1="152" x2="132" y2="162" />
+
+                <line x1="38" y1="68" x2="48" y2="68" /><line x1="38" y1="84" x2="48" y2="84" />
+                <line x1="38" y1="100" x2="48" y2="100" /><line x1="38" y1="116" x2="48" y2="116" />
+                <line x1="38" y1="132" x2="48" y2="132" />
+
+                <line x1="152" y1="68" x2="162" y2="68" /><line x1="152" y1="84" x2="162" y2="84" />
+                <line x1="152" y1="100" x2="162" y2="100" /><line x1="152" y1="116" x2="162" y2="116" />
+                <line x1="152" y1="132" x2="162" y2="132" />
+              </g>
+
+              <!-- Internal NPU / GPU / CPU Tile Architecture -->
+              <rect x="58" y="58" width="40" height="40" rx="6" fill="#00C7FD" fill-opacity="0.16" stroke="#00C7FD" stroke-width="1.2" />
+              <text x="78" y="81" text-anchor="middle" fill="#00C7FD" font-family="JetBrains Mono" font-weight="800" font-size="10">NPU</text>
+
+              <rect x="102" y="58" width="40" height="40" rx="6" fill="#0068B5" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.2" />
+              <text x="122" y="81" text-anchor="middle" fill="#BAE6FD" font-family="JetBrains Mono" font-weight="800" font-size="10">ARC</text>
+
+              <rect x="58" y="102" width="84" height="40" rx="6" fill="#00C7FD" fill-opacity="0.12" stroke="#00C7FD" stroke-width="1.2" />
+              <text x="100" y="120" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-weight="800" font-size="9">INTEL® CORE™</text>
+              <text x="100" y="132" text-anchor="middle" fill="#00C7FD" font-family="JetBrains Mono" font-weight="800" font-size="10">ULTRA AI</text>
+            </svg>
+          </div>
+
+          <!-- Cyber Title & Subtitle -->
+          <div class="space-y-2.5 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-panel text-[11px] sm:text-xs font-mono font-extrabold tracking-[0.22em] uppercase text-[#00C7FD]">
+              <span class="w-2 h-2 rounded-full bg-[#00C7FD] animate-ping"></span>
+              <span>NPU ONLINE • AI PC READY</span>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-7xl md:text-8xl font-black tracking-tight uppercase leading-[0.94] text-white drop-shadow-[0_0_32px_rgba(0,199,253,0.48)]">
+              SILICON <span class="text-[#00C7FD]">MATRIX</span>
+            </h1>
+
+            <p class="text-sm sm:text-lg md:text-xl text-slate-300 max-w-xl mx-auto font-medium leading-relaxed">
+              Clock your NPU reflex speed in 20 seconds and unlock your tailored
+              <span class="text-white font-bold">Intel® Core™ Ultra AI PC</span> match.
+            </p>
+          </div>
+
+          <!-- 3-Step Telemetry Strip -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full max-w-xl">
+            <div class="glass-panel hud-brackets rounded-2xl p-3 sm:p-3.5 text-center">
+              <div class="text-base sm:text-2xl font-black font-mono text-[#00C7FD]">01 // 3 TAPS</div>
+              <div class="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400 mt-0.5">VIBE CHECK</div>
+            </div>
+            <div class="glass-panel hud-brackets rounded-2xl p-3 sm:p-3.5 text-center">
+              <div class="text-base sm:text-2xl font-black font-mono text-[#00C7FD]">02 // 20 SEC</div>
+              <div class="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400 mt-0.5">NPU BLITZ</div>
+            </div>
+            <div class="glass-panel hud-brackets rounded-2xl p-3 sm:p-3.5 text-center">
+              <div class="text-base sm:text-2xl font-black font-mono text-[#00C7FD]">03 // VIP PASS</div>
+              <div class="text-[10px] sm:text-[11px] font-mono uppercase text-slate-400 mt-0.5">STORE DEMO</div>
+            </div>
+          </div>
+
+          <!-- Primary Pulsing Touch CTA -->
+          <div class="w-full max-w-md pt-1">
+            <button onclick="startQuiz()"
+              class="holo-sheen w-full min-h-[68px] py-4 px-8 rounded-2xl bg-[#00C7FD] hover:bg-[#33d4ff] active:scale-95 text-slate-950 font-black text-lg sm:text-xl tracking-wider uppercase flex items-center justify-center gap-3 transition cursor-pointer animate-intel-pulse">
+              <svg class="w-6 h-6 fill-slate-950" viewBox="0 0 24 24">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span>TAP TO ENTER THE MATRIX</span>
+            </button>
+            <p class="text-[11px] font-mono uppercase tracking-widest text-slate-400 mt-3">
+              NO LOGIN REQUIRED • INSTANT INTEL® AI PC MATCH
+            </p>
+          </div>
+        </section>
+      `;
+
+      attachTiltEffect('.tilt-card');
+    }
+
+    function startQuiz() {
+      sfx.turboHit();
+      state.screen = 'quiz';
+      state.qIndex = 0;
+      headerResetBtn.classList.remove('hidden');
+      headerResetBtn.classList.add('flex');
+      startIdleCountdown();
+      render();
+    }
+
+    // ========================================================================
+    // 6. SCREEN 2: PHASE 1 — VIBE & RIG CHECK (3 RAPID-FIRE TOUCH CARDS)
+    // ========================================================================
+    function renderQuiz() {
+      const q = QUESTIONS[state.qIndex];
+      const progressPct = ((state.qIndex + 1) / QUESTIONS.length) * 100;
+
+      const optionsHtml = q.options.map((opt, idx) => `
+        <button onclick="selectQuizOption('${q.id}', '${opt.value}')"
+          class="tilt-card stagger-${idx + 1} animate-spring-in w-full min-h-[72px] p-4 sm:p-5 rounded-2xl glass-panel hover:bg-[#00C7FD]/15 hover:border-[#00C7FD] active:scale-[0.98] text-left transition-all flex items-center justify-between gap-4 group cursor-pointer">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-base sm:text-xl font-extrabold text-white group-hover:text-[#00C7FD] transition">
+                ${opt.label}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-extrabold uppercase tracking-wider bg-[#00C7FD]/15 text-[#00C7FD] border border-[#00C7FD]/35">
+                ${opt.badge}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-snug">
+              ${opt.desc}
+            </p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-[#00C7FD]/12 border border-[#00C7FD]/35 flex items-center justify-center shrink-0 group-hover:bg-[#00C7FD] group-hover:text-slate-950 text-[#00C7FD] transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </button>
+      `).join('');
+
+      stage.innerHTML = `
+        <section class="w-full max-w-2xl mx-auto my-auto space-y-4 sm:space-y-5">
+          <!-- Step Progress Bar -->
+          <div class="space-y-2 animate-spring-in">
+            <div class="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-widest">
+              <span class="text-[#00C7FD]">${q.step}</span>
+              <span id="idle-timer-label" class="text-slate-400">AUTO-RESET IN ${state.idleSecondsLeft}S</span>
+            </div>
+            <div class="h-2.5 w-full bg-slate-900/90 border border-[#00C7FD]/30 rounded-full overflow-hidden p-0.5">
+              <div class="h-full rounded-full bg-gradient-to-r from-[#0068B5] via-[#00C7FD] to-sky-300 transition-all duration-300 shadow-[0_0_12px_#00C7FD]"
+                   style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Glass Question Card with Cyber HUD Brackets -->
+          <div class="glass-panel-hero hud-brackets rounded-3xl p-5 sm:p-7 space-y-4 sm:space-y-5 animate-spring-in">
+            <div>
+              <h2 class="font-display text-2xl sm:text-4xl font-black tracking-tight text-white">
+                ${q.title}
+              </h2>
+              <p class="text-xs sm:text-sm font-mono text-[#00C7FD]/90 mt-1">
+                ${q.subtitle}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+              ${optionsHtml}
+            </div>
+          </div>
+        </section>
+      `;
+
+      attachTiltEffect('.tilt-card');
+    }
+
+    function selectQuizOption(questionId, value) {
+      sfx.tap();
+      state.answers[questionId] = value;
+
+      if (state.qIndex < QUESTIONS.length - 1) {
+        state.qIndex += 1;
+        render();
+      } else {
+        startArcadeGame();
+      }
+    }
+
+    // ========================================================================
+    // 7. SCREEN 3: PHASE 2 — 20-SECOND "NPU OVERCLOCK BLITZ" WITH TACHOMETER
+    // ========================================================================
+    function startArcadeGame() {
+      if (state.idleInterval) clearInterval(state.idleInterval);
+      state.screen = 'arcade';
+      state.timeLeft = state.duration;
+      state.score = 0;
+      state.combo = 1;
+      state.maxCombo = 1;
+      state.grid = Array(9).fill(null);
+
+      renderArcadeShell();
+      beginArcadeLoops();
+    }
+
+    function renderArcadeShell() {
+      const cellsHtml = Array.from({ length: 9 }, (_, i) => `
+        <div class="relative w-full h-full">
+          <button id="wafer-cell-${i}" type="button" onpointerdown="handleWaferTap(event, ${i})"
+            class="w-full h-full min-h-[88px] sm:min-h-[118px] rounded-2xl border-2 border-[#00C7FD]/25 bg-[#070D18]/90 flex flex-col items-center justify-center gap-1 transition-transform active:scale-90 cursor-pointer relative overflow-hidden">
+            <span class="w-3 h-3 rounded-full bg-[#00C7FD]/15 border border-[#00C7FD]/35"></span>
+          </button>
+          <div id="popup-slot-${i}" class="pointer-events-none absolute inset-0 flex items-center justify-center z-30"></div>
+        </div>
+      `).join('');
+
+      stage.innerHTML = `
+        <section id="arcade-container" class="w-full max-w-xl mx-auto my-auto space-y-3.5 animate-spring-in">
+          <!-- Top Telemetry HUD with Live SVG Radial Overclock Tachometer -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 items-stretch">
+            <!-- Score Card -->
+            <div class="glass-panel hud-brackets rounded-2xl p-3 sm:p-3.5 flex flex-col items-center justify-center text-center">
+              <div class="text-[10px] sm:text-xs font-mono uppercase text-slate-400">NPU SCORE</div>
+              <div id="hud-score" class="text-xl sm:text-3xl font-black font-mono text-white mt-0.5">0</div>
+            </div>
+
+            <!-- SVG Radial Arc Tachometer (Combo & GHz) -->
+            <div id="hud-combo-card" class="glass-panel rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center text-center relative">
+              <svg class="w-20 h-12 sm:w-24 sm:h-14 overflow-visible" viewBox="0 0 100 58">
+                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="rgba(0,199,253,0.18)" stroke-width="8" stroke-linecap="round" />
+                <path id="tacho-arc" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#00C7FD" stroke-width="8" stroke-linecap="round"
+                      stroke-dasharray="125.6" stroke-dashoffset="115" class="transition-all duration-200" />
+              </svg>
+              <div class="-mt-6 sm:-mt-7 flex flex-col items-center">
+                <div id="hud-combo" class="text-lg sm:text-2xl font-black font-mono text-[#00C7FD] leading-none">x1</div>
+                <div id="hud-ghz" class="text-[9px] sm:text-[10px] font-mono font-bold text-sky-300 mt-0.5">4.8 GHz</div>
+              </div>
+            </div>
+
+            <!-- Countdown Card -->
+            <div id="hud-timer-card" class="glass-panel hud-brackets rounded-2xl p-3 sm:p-3.5 flex flex-col items-center justify-center text-center">
+              <div class="text-[10px] sm:text-xs font-mono uppercase text-slate-400">TIME LEFT</div>
+              <div id="hud-timer" class="text-xl sm:text-3xl font-black font-mono text-white mt-0.5">00:20</div>
+            </div>
+          </div>
+
+          <!-- Countdown Progress Bar -->
+          <div class="h-2.5 w-full bg-slate-900 border border-[#00C7FD]/30 rounded-full overflow-hidden p-0.5">
+            <div id="hud-time-bar" class="h-full rounded-full bg-gradient-to-r from-[#0068B5] via-[#00C7FD] to-sky-300 transition-all duration-300 shadow-[0_0_12px_#00C7FD]"
+                 style="width: 100%"></div>
+          </div>
+
+          <!-- Tactile Target Legend -->
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-[11px] sm:text-xs font-mono glass-panel rounded-xl py-2 px-3">
+            <span class="flex items-center gap-1.5 text-[#00C7FD] font-bold">
+              <span class="w-2.5 h-2.5 rounded-sm bg-[#00C7FD] shadow-[0_0_8px_#00C7FD]"></span> AI CORE (+100)
+            </span>
+            <span class="flex items-center gap-1.5 text-sky-300 font-bold">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-300 shadow-[0_0_8px_#7DD3FC]"></span> TURBO (+250 / +1S)
+            </span>
+            <span class="flex items-center gap-1.5 text-amber-400 font-bold">
+              <span class="w-2.5 h-2.5 rotate-45 bg-amber-400"></span> DODGE THROTTLE
+            </span>
+          </div>
+
+          <!-- 3x3 Silicon Wafer Touch Grid -->
+          <div class="glass-panel-hero hud-brackets rounded-3xl p-4 sm:p-5">
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 aspect-square max-h-[410px] mx-auto">
+              ${cellsHtml}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function updateWaferCellDOM(index) {
+      const btn = document.getElementById(`wafer-cell-${index}`);
+      if (!btn) return;
+      const node = state.grid[index];
+
+      if (!node) {
+        btn.className =
+          'w-full h-full min-h-[88px] sm:min-h-[118px] rounded-2xl border-2 border-[#00C7FD]/25 bg-[#070D18]/90 flex flex-col items-center justify-center gap-1 transition-transform active:scale-90 cursor-pointer relative overflow-hidden';
+        btn.innerHTML = `<span class="w-3 h-3 rounded-full bg-[#00C7FD]/15 border border-[#00C7FD]/35"></span>`;
+        return;
+      }
+
+      if (node.type === 'core') {
+        btn.className =
+          'animate-node-pop w-full h-full min-h-[88px] sm:min-h-[118px] rounded-2xl border-2 border-[#00C7FD] bg-[#00C7FD]/22 shadow-[0_0_26px_rgba(0,199,253,0.48)] flex flex-col items-center justify-center gap-1 active:scale-90 cursor-pointer relative overflow-hidden';
+        btn.innerHTML = `
+          <!-- Live Lifespan Ring -->
+          <svg class="absolute inset-1.5 w-[calc(100%-12px)] h-[calc(100%-12px)] -rotate-90 pointer-events-none" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(0,199,253,0.18)" stroke-width="4" />
+            <circle id="node-ring-${index}" cx="50" cy="50" r="45" fill="none" stroke="#00C7FD" stroke-width="4"
+                    stroke-dasharray="282.7" stroke-dashoffset="0" stroke-linecap="round" />
+          </svg>
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-[#00C7FD] relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <rect x="9" y="9" width="6" height="6" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+          </svg>
+          <span class="text-[10px] sm:text-xs font-mono font-extrabold tracking-wider text-white relative z-10">AI CORE</span>
+        `;
+      } else if (node.type === 'turbo') {
+        btn.className =
+          'animate-node-pop w-full h-full min-h-[88px] sm:min-h-[118px] rounded-2xl border-2 border-sky-300 bg-gradient-to-br from-[#00C7FD]/38 to-blue-600/38 shadow-[0_0_32px_rgba(56,189,248,0.7)] flex flex-col items-center justify-center gap-1 active:scale-90 cursor-pointer relative overflow-hidden';
+        btn.innerHTML = `
+          <svg class="absolute inset-1.5 w-[calc(100%-12px)] h-[calc(100%-12px)] -rotate-90 pointer-events-none" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(125,211,252,0.22)" stroke-width="4" />
+            <circle id="node-ring-${index}" cx="50" cy="50" r="45" fill="none" stroke="#7DD3FC" stroke-width="4"
+                    stroke-dasharray="282.7" stroke-dashoffset="0" stroke-linecap="round" />
+          </svg>
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-sky-200 fill-sky-300/45 relative z-10" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+          <span class="text-[10px] sm:text-xs font-mono font-black tracking-wider text-sky-200 relative z-10">TURBO +1S</span>
+        `;
+      } else if (node.type === 'throttle') {
+        btn.className =
+          'animate-node-pop w-full h-full min-h-[88px] sm:min-h-[118px] rounded-2xl border-2 border-amber-400/90 bg-slate-950/95 shadow-[0_0_24px_rgba(251,191,36,0.42)] flex flex-col items-center justify-center gap-1 active:scale-90 cursor-pointer relative overflow-hidden';
+        btn.innerHTML = `
+          <svg class="absolute inset-1.5 w-[calc(100%-12px)] h-[calc(100%-12px)] -rotate-90 pointer-events-none" viewBox="0 0 100 100">
+            <circle id="node-ring-${index}" cx="50" cy="50" r="45" fill="none" stroke="#FBBF24" stroke-width="3.5"
+                    stroke-dasharray="282.7" stroke-dashoffset="0" stroke-linecap="round" />
+          </svg>
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-amber-400 relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <span class="text-[10px] sm:text-xs font-mono font-bold tracking-wider text-amber-300 relative z-10">THROTTLE</span>
+        `;
+      }
+    }
+
+    function spawnFloatingPopup(index, text, colorClass) {
+      const slot = document.getElementById(`popup-slot-${index}`);
+      if (!slot) return;
+
+      // Expanding cell ripple
+      const ripple = document.createElement('div');
+      ripple.className = 'animate-cell-ripple absolute inset-2 rounded-2xl border-2 border-[#00C7FD]';
+      slot.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 460);
+
+      // Floating score text
+      const badge = document.createElement('div');
+      badge.className = `animate-float-score font-mono font-black text-sm sm:text-base drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] ${colorClass}`;
+      badge.textContent = text;
+      slot.appendChild(badge);
+      setTimeout(() => badge.remove(), 680);
+    }
+
+    function updateArcadeHUD() {
+      const scoreEl = document.getElementById('hud-score');
+      const comboEl = document.getElementById('hud-combo');
+      const ghzEl = document.getElementById('hud-ghz');
+      const tachoArc = document.getElementById('tacho-arc');
+      const timerEl = document.getElementById('hud-timer');
+      const barEl = document.getElementById('hud-time-bar');
+      const timerCard = document.getElementById('hud-timer-card');
+
+      if (scoreEl) scoreEl.textContent = state.score.toLocaleString();
+      if (comboEl) comboEl.textContent = `x${state.combo}`;
+
+      // Scale simulated NPU/CPU clock speed from 4.8 GHz up to 5.8 GHz with combo
+      const clockSpeed = (4.8 + ((state.combo - 1) / 11) * 1.0).toFixed(2);
+      if (ghzEl) ghzEl.textContent = `${clockSpeed} GHz`;
+
+      if (tachoArc) {
+        const ratio = Math.min(1, (state.combo - 1) / 11);
+        const offset = 125.6 * (1 - Math.max(0.08, ratio));
+        tachoArc.setAttribute('stroke-dashoffset', offset.toFixed(1));
+        tachoArc.setAttribute('stroke', state.combo >= 8 ? '#7DD3FC' : '#00C7FD');
+      }
+
+      if (timerEl) timerEl.textContent = `00:${String(state.timeLeft).padStart(2, '0')}`;
+      if (barEl) barEl.style.width = `${(state.timeLeft / state.duration) * 100}%`;
+
+      if (timerCard && state.timeLeft <= 5) {
+        timerCard.classList.add('border-amber-400', 'animate-pulse');
+        if (timerEl) timerEl.classList.add('text-amber-300');
+      }
+    }
+
+    function beginArcadeLoops() {
+      // Smooth 60fps ring countdown animation for active wafer nodes
+      function animateNodeRings() {
+        if (state.screen !== 'arcade') return;
+        const now = Date.now();
+        for (let i = 0; i < 9; i++) {
+          const node = state.grid[i];
+          if (node) {
+            const ring = document.getElementById(`node-ring-${i}`);
+            if (ring) {
+              const remaining = Math.max(0, node.expiresAt - now);
+              const pct = remaining / node.lifespan;
+              const dashOffset = 282.7 * (1 - pct);
+              ring.setAttribute('stroke-dashoffset', dashOffset.toFixed(1));
+            }
+          }
+        }
+        state.nodeVisualRAF = requestAnimationFrame(animateNodeRings);
+      }
+      state.nodeVisualRAF = requestAnimationFrame(animateNodeRings);
+
+      // 1-second timer countdown
+      state.timerInterval = setInterval(() => {
+        state.timeLeft -= 1;
+        if (state.timeLeft <= 5 && state.timeLeft > 0) {
+          sfx.tick(true);
+        }
+        updateArcadeHUD();
+
+        if (state.timeLeft <= 0) {
+          finishArcadeGame();
+        }
+      }, 1000);
+
+      // 320ms node spawn & expiry loop
+      state.spawnInterval = setInterval(() => {
+        const now = Date.now();
+
+        for (let i = 0; i < 9; i++) {
+          if (state.grid[i] && now >= state.grid[i].expiresAt) {
+            state.grid[i] = null;
+            updateWaferCellDOM(i);
+          }
+        }
+
+        const activeCount = state.grid.filter(Boolean).length;
+        const maxNodes = state.timeLeft <= 8 ? 5 : 4;
+
+        if (activeCount < maxNodes) {
+          const empty = [];
+          for (let i = 0; i < 9; i++) {
+            if (!state.grid[i]) empty.push(i);
+          }
+          if (empty.length > 0) {
+            const targetIdx = empty[Math.floor(Math.random() * empty.length)];
+            const roll = Math.random();
+            let type = 'core';
+            if (roll > 0.80) type = 'throttle';
+            else if (roll > 0.62) type = 'turbo';
+
+            const lifespan = type === 'turbo' ? 1150 : 1450;
+            state.grid[targetIdx] = {
+              type,
+              lifespan,
+              expiresAt: now + lifespan
+            };
+            updateWaferCellDOM(targetIdx);
+          }
+        }
+      }, 320);
+    }
+
+    function handleWaferTap(event, index) {
+      if (state.screen !== 'arcade') return;
+      const node = state.grid[index];
+      if (!node) return;
+
+      // Get screen coordinates for particle burst
+      const btn = document.getElementById(`wafer-cell-${index}`);
+      let cx = event.clientX;
+      let cy = event.clientY;
+      if ((!cx || !cy) && btn) {
+        const r = btn.getBoundingClientRect();
+        cx = r.left + r.width / 2;
+        cy = r.top + r.height / 2;
+      }
+
+      // Consume node immediately
+      state.grid[index] = null;
+      updateWaferCellDOM(index);
+
+      if (node.type === 'throttle') {
+        sfx.throttleHit();
+        state.combo = 1;
+        state.score = Math.max(0, state.score - 150);
+        spawnFloatingPopup(index, '-150 THROTTLED', 'text-amber-400');
+        fxEngine.spawnBurst(cx, cy, '#FBBF24', 26);
+
+        // Trigger Chromatic Glitch Flash & Screen Shake
+        const glitch = document.getElementById('glitch-overlay');
+        if (glitch) {
+          glitch.classList.remove('animate-glitch-flash');
+          void glitch.offsetWidth;
+          glitch.classList.add('animate-glitch-flash');
+        }
+
+        const container = document.getElementById('arcade-container');
+        if (container) {
+          container.classList.remove('animate-shake');
+          void container.offsetWidth;
+          container.classList.add('animate-shake');
+        }
+      } else if (node.type === 'turbo') {
+        sfx.turboHit();
+        state.combo = Math.min(12, state.combo + 2);
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        const points = 250 * state.combo;
+        state.score += points;
+        state.timeLeft = Math.min(state.duration, state.timeLeft + 1);
+        spawnFloatingPopup(index, `TURBO +${points} • +1S`, 'text-sky-300');
+        fxEngine.spawnBurst(cx, cy, '#7DD3FC', 32);
+      } else {
+        sfx.coreHit(state.combo);
+        state.combo = Math.min(12, state.combo + 1);
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        const points = 100 * state.combo;
+        state.score += points;
+        fxEngine.spawnBurst(cx, cy, '#00C7FD', 22);
+
+        const label =
+          state.combo >= 5 && Math.random() > 0.5
+            ? SLANG_CALLOUTS[Math.floor(Math.random() * SLANG_CALLOUTS.length)]
+            : `+${points}`;
+        spawnFloatingPopup(index, label, 'text-[#00C7FD]');
+      }
+
+      updateArcadeHUD();
+    }
+
+    function finishArcadeGame() {
+      clearAllTimers();
+      sfx.victory();
+      state.screen = 'result';
+      state.passClaimed = false;
+      startIdleCountdown();
+      render();
+    }
+
+    // ========================================================================
+    // 8. SCREEN 4: POLISHED RESULT & HOLOGRAPHIC VIP KIOSK DEMO PASS
+    // ========================================================================
+    function buildIntelSpecRecommendation() {
+      const { quest, ick, superpower } = state.answers;
+
+      let archetype = 'OVERCLOCKED ARCHITECT';
+      let archetypeBadge = 'INTEL® AI PC ELITE';
+      let tierTitle = 'Intel® Core™ Ultra 7 AI Creator & Gaming Laptop';
+      let processor = 'Intel® Core™ Ultra 7 Processor 258V (Up to 4.8 GHz, 47 NPU TOPS)';
+      let graphics = 'Intel® Arc™ 140V GPU with Intel® XeSS AI Frame Generation';
+      let display = '14" or 16" 2.8K 120Hz OLED Display, 100% DCI-P3, HDR True Black';
+      let vibeSummary = 'Effortless multi-app velocity, local Copilot+ AI workflows, and zero lag.';
+      let zoneLocation = 'Intel® AI PC Experience Table // Center Aisle';
+
+      if (quest === 'gaming' || superpower === 'xess') {
+        archetype = 'NEURAL FRAME DEMON';
+        archetypeBadge = '240Hz HX PERFORMANCE TIER';
+        tierTitle = 'Intel® Core™ Ultra 9 HX Enthusiast Gaming Rig';
+        processor = 'Intel® Core™ Ultra 9 Processor 275HX (24 Cores, Up to 5.4 GHz)';
+        graphics = 'Intel® Thread Director + High-TGP Discrete Ray-Tracing GPU';
+        display = '16" QHD+ 240Hz 3ms IPS / Mini-LED Anti-Glare Display';
+        vibeSummary = 'Built for ranked lobbies, ultra settings, and whisper-quiet vapor chamber cooling.';
+        zoneLocation = 'Pro Gaming Arena // High-Performance Laptop Wall';
+      } else if (quest === 'creator' || superpower === 'copilot') {
+        archetype = 'OVERCLOCKED ARCHITECT';
+        archetypeBadge = 'INTEL® AI BOOST STUDIO';
+        tierTitle = 'Intel® Core™ Ultra 7 / Ultra 9 OLED Studio Pro';
+        processor = 'Intel® Core™ Ultra 7 258V / Ultra 9 285H (Intel® AI Boost NPU)';
+        graphics = 'Intel® Arc™ Graphics with Dual AV1 Hardware Media Engines';
+        display = '16" 3.2K 120Hz Pantone-Validated Tandem OLED Touch';
+        vibeSummary = 'Renders 4K timelines at lightning speed and runs local AI generation offline.';
+        zoneLocation = 'Creator & AI PC Showcase // Front Experience Table';
+      } else if (quest === 'portable' || ick === 'battery' || ick === 'brick' || superpower === 'evo_battery') {
+        archetype = 'ZERO-LAG NOMAD';
+        archetypeBadge = 'INTEL® EVO™ EDITION';
+        tierTitle = 'Intel® Evo™ Edition Ultra-Thin AI Laptop (Sub-1.2kg)';
+        processor = 'Intel® Core™ Ultra 7 Processor (Series 2) + 32GB LPDDR5X';
+        graphics = 'Intel® Arc™ Integrated Graphics + Thunderbolt™ 4';
+        display = '14" 2.8K OLED Ultra-Slim Bezel, EyeSafe® Certified';
+        vibeSummary = '18+ hours real-world battery life, instant 1-second wake, and featherweight flex.';
+        zoneLocation = 'Thin & Light Ultrabook Zone // Intel® Evo™ Display';
+      }
+
+      const randomCode = Math.floor(1000 + Math.random() * 9000);
+      const demoPass = `SMX-INT-${randomCode}`;
+      const npuTops = 40 + Math.min(18, Math.floor(state.score / 500) + state.maxCombo);
+
+      return {
+        archetype,
+        archetypeBadge,
+        tierTitle,
+        processor,
+        graphics,
+        display,
+        vibeSummary,
+        zoneLocation,
+        demoPass,
+        npuTops
+      };
+    }
+
+    // Generates crisp deterministic SVG barcode lines for the VIP Kiosk Pass
+    function buildBarcodeSVG(codeStr) {
+      let bars = '';
+      let x = 2;
+      for (let i = 0; i < codeStr.length * 4; i++) {
+        const charCode = codeStr.charCodeAt(i % codeStr.length);
+        const w = ((charCode + i * 7) % 3) + 1.2;
+        const gap = ((charCode + i) % 2) + 1.5;
+        if (x < 114) {
+          bars += `<rect x="${x.toFixed(1)}" y="2" width="${w.toFixed(1)}" height="28" fill="#00C7FD" opacity="${i % 3 === 0 ? '0.95' : '0.65'}" />`;
+        }
+        x += w + gap;
+      }
+      return `<svg class="w-28 h-8 shrink-0" viewBox="0 0 116 32" fill="none">${bars}</svg>`;
+    }
+
+    function renderResult() {
+      const rec = buildIntelSpecRecommendation();
+      const barcodeSvg = buildBarcodeSVG(rec.demoPass);
+
+      stage.innerHTML = `
+        <section class="w-full max-w-3xl mx-auto my-auto space-y-3.5 sm:space-y-4 animate-spring-in">
+          <!-- Main Archetype & Intel Spec Card -->
+          <div class="glass-panel-hero hud-brackets rounded-3xl p-4 sm:p-6 space-y-4">
+            <!-- Top Row: Archetype & Score Telemetry -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#00C7FD]/25 pb-4">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-extrabold uppercase tracking-wider bg-[#00C7FD]/15 text-[#00C7FD] border border-[#00C7FD]/35 mb-1.5">
+                  <span>${rec.archetypeBadge}</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-4xl font-black tracking-tight text-white">
+                  ${rec.archetype}
+                </h2>
+              </div>
+
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 bg-[#03060C]/85 px-4 py-2.5 rounded-2xl border border-[#00C7FD]/35">
+                <div>
+                  <div class="text-[10px] font-mono uppercase text-slate-400">BENCHMARK SCORE</div>
+                  <div class="text-xl sm:text-3xl font-black font-mono text-[#00C7FD]">
+                    <span id="result-score-counter">0</span> <span class="text-xs font-normal text-slate-400">PTS</span>
+                  </div>
+                </div>
+                <div class="text-[11px] font-mono text-sky-300">
+                  MAX x${state.maxCombo} • <span id="result-tops-counter">0</span> NPU TOPS
+                </div>
+              </div>
+            </div>
+
+            <!-- Exclusive Intel AI PC Recommendation -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-mono uppercase tracking-widest text-slate-400">
+                  YOUR TAILORED IN-STORE MATCH
+                </span>
+                <span class="px-3 py-1 rounded-full text-[11px] font-mono font-extrabold bg-[#00C7FD] text-slate-950">
+                  POWERED BY INTEL® CORE™ ULTRA
+                </span>
+              </div>
+
+              <h3 class="text-lg sm:text-2xl font-black text-white">
+                ${rec.tierTitle}
+              </h3>
+
+              <!-- 3-Column Hardware Spec Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="tilt-card glass-panel rounded-2xl p-3">
+                  <div class="text-[10px] font-mono uppercase text-[#00C7FD]">PROCESSOR // NPU</div>
+                  <div class="text-xs sm:text-sm font-semibold text-white mt-1 leading-snug">
+                    ${rec.processor}
+                  </div>
+                </div>
+
+                <div class="tilt-card glass-panel rounded-2xl p-3">
+                  <div class="text-[10px] font-mono uppercase text-[#00C7FD]">GRAPHICS ENGINE</div>
+                  <div class="text-xs sm:text-sm font-semibold text-white mt-1 leading-snug">
+                    ${rec.graphics}
+                  </div>
+                </div>
+
+                <div class="tilt-card glass-panel rounded-2xl p-3">
+                  <div class="text-[10px] font-mono uppercase text-[#00C7FD]">DISPLAY & CHASSIS</div>
+                  <div class="text-xs sm:text-sm font-semibold text-white mt-1 leading-snug">
+                    ${rec.display}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vibe Check Callout -->
+              <div class="rounded-2xl bg-[#00C7FD]/10 border border-[#00C7FD]/30 p-3 text-xs sm:text-sm text-slate-200">
+                <span class="font-mono font-bold text-[#00C7FD]">VIBE CHECK: </span>
+                ${rec.vibeSummary}
+              </div>
+            </div>
+          </div>
+
+          <!-- Holographic VIP Kiosk Demo Pass & Next Player Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+            <!-- Holographic VIP Demo Pass Card -->
+            <div class="sm:col-span-8 holo-sheen glass-panel-hero rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3.5">
+              <div class="space-y-1 text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-2">
+                  <span class="text-[10px] font-mono uppercase tracking-widest text-[#00C7FD]">
+                    VIP KIOSK DEMO PASS
+                  </span>
+                  ${barcodeSvg}
+                </div>
+                <div class="text-xl sm:text-2xl font-black font-mono tracking-widest text-white">
+                  ${rec.demoPass}
+                </div>
+                <div class="text-xs text-slate-300">
+                  Show a specialist at: <span class="text-white font-semibold">${rec.zoneLocation}</span>
+                </div>
+              </div>
+
+              <button id="btn-claim-pass" onclick="claimDemoPass()"
+                class="w-full sm:w-auto min-h-[60px] px-5 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition active:scale-95 cursor-pointer shrink-0 ${
+                  state.passClaimed
+                    ? 'bg-emerald-400 text-slate-950'
+                    : 'bg-[#00C7FD] hover:bg-[#33d4ff] text-slate-950 shadow-[0_0_24px_rgba(0,199,253,0.55)]'
+                }">
+                ${state.passClaimed ? 'PASS ACTIVE • SHOW STAFF' : 'CLAIM VIP DEMO PASS'}
+              </button>
+            </div>
+
+            <!-- Next Player / Reset Button -->
+            <button onclick="resetKiosk()"
+              class="sm:col-span-4 glass-panel hover:bg-[#00C7FD]/15 hover:border-[#00C7FD] active:scale-95 rounded-2xl p-3.5 min-h-[72px] flex flex-col items-center justify-center gap-1 text-center transition cursor-pointer">
+              <span class="text-sm sm:text-base font-black uppercase tracking-wider text-white">
+                NEXT PLAYER / RESET
+              </span>
+              <span id="idle-timer-label" class="text-[11px] font-mono text-[#00C7FD]">
+                AUTO-RESET IN ${state.idleSecondsLeft}S
+              </span>
+            </button>
+          </div>
+        </section>
+      `;
+
+      attachTiltEffect('.tilt-card');
+      animateResultCounters(state.score, rec.npuTops);
+    }
+
+    // Smooth numeric roll-up for final Benchmark Score & NPU TOPS
+    function animateResultCounters(targetScore, targetTops) {
+      const scoreEl = document.getElementById('result-score-counter');
+      const topsEl = document.getElementById('result-tops-counter');
+      if (!scoreEl || !topsEl) return;
+
+      const duration = 650;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        scoreEl.textContent = Math.round(targetScore * eased).toLocaleString();
+        topsEl.textContent = Math.round(targetTops * eased);
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function claimDemoPass() {
+      sfx.turboHit();
+      state.passClaimed = true;
+      const btn = document.getElementById('btn-claim-pass');
+      if (btn) {
+        btn.textContent = 'PASS ACTIVE • SHOW STAFF';
+        btn.className =
+          'w-full sm:w-auto min-h-[60px] px-5 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition active:scale-95 cursor-pointer shrink-0 bg-emerald-400 text-slate-950 shadow-[0_0_24px_rgba(52,211,153,0.55)]';
+      }
+    }
+
+    // ========================================================================
+    // 9. MASTER RENDER ROUTER
+    // ========================================================================
+    function render() {
+      if (state.screen === 'attract') renderAttract();
+      else if (state.screen === 'quiz') renderQuiz();
+      else if (state.screen === 'result') renderResult();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
